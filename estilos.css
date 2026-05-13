@@ -1,0 +1,345 @@
+/* Paleta de colores fríos y variables de diseño premium */
+:root {
+    --bg-gradient: linear-gradient(135deg, #090e17 0%, #162032 100%);
+    --form-bg: rgba(30, 41, 59, 0.65); /* Fondo semitransparente */
+    --form-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-primary: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-glow: rgba(59, 130, 246, 0.3);
+    --input-bg: rgba(15, 23, 42, 0.5);
+    --input-border: rgba(255, 255, 255, 0.12);
+    
+    /* Colores de categorías */
+    --cat-agresivo: #10b981; /* Verde esmeralda vibrante */
+    --cat-equilibrado: #3b82f6; /* Azul brillante */
+    --cat-conservador: #f59e0b; /* Naranjo ámbar */
+    --cat-riesgo: #ef4444; /* Rojo suave */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Fuente elegante de sistema, sin librerías externas */
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.contenedor-formulario {
+    background: var(--form-bg);
+    width: 100%;
+    max-width: 580px; 
+    padding: 2.5rem;
+    border-radius: 16px;
+    
+    /* Efecto Glassmorphism (Cristal) */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--form-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    /* Animación de entrada */
+    animation: aparecer 0.6s ease-out forwards;
+}
+
+/* Keyframes para una entrada suave del formulario */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.titulo {
+    text-align: center;
+    color: var(--accent-primary);
+    margin-bottom: 0.3rem;
+    font-size: 2.2rem;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+}
+
+.subtitulo {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    letter-spacing: 0.3px;
+}
+
+input {
+    width: 100%;
+    min-width: 0; /* LA CLAVE PARA QUE NO ROMPA LA GRILLA */
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Efecto visual al hacer click en el input */
+input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    background-color: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+input::placeholder {
+    color: #475569;
+}
+
+/* Grilla perfeccionada */
+.cabeceras-grid, .fila-instrumento {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.cabeceras-grid {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--form-border);
+}
+
+.cabeceras-grid span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-estrecho {
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    background: linear-gradient(to right, var(--accent-primary), #2563eb);
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    background: linear-gradient(to right, #60a5fa, var(--accent-primary));
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#contenedor-errores {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-left: 4px solid var(--cat-riesgo);
+    padding: 1rem 1.2rem;
+    margin-top: 1.5rem;
+    border-radius: 0 8px 8px 0;
+    color: #fca5a5;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    animation: aparecer 0.4s ease-out;
+}
+
+/* =========================================
+   EFECTOS PREMIUM Y ANIMACIONES PECULIARES
+   ========================================= */
+
+/* 1. Entrada en cascada de los elementos del formulario */
+#formulario-inversion > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#formulario-inversion > :nth-child(1) { animation-delay: 0.1s; } /* Cliente */
+#formulario-inversion > :nth-child(2) { animation-delay: 0.2s; } /* Cabeceras */
+#formulario-inversion > :nth-child(3) { animation-delay: 0.3s; } /* Inst 1 */
+#formulario-inversion > :nth-child(4) { animation-delay: 0.4s; } /* Inst 2 */
+#formulario-inversion > :nth-child(5) { animation-delay: 0.5s; } /* Inst 3 */
+#formulario-inversion > :nth-child(6) { animation-delay: 0.6s; } /* Inst 4 */
+#formulario-inversion > button { animation-delay: 0.7s; } /* Botón */
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Foco interactivo: Resalta la fila que estás editando */
+.fila-instrumento {
+    transition: all 0.4s ease;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+/* Cuando haces clic dentro de cualquier input de esa fila */
+.fila-instrumento:focus-within {
+    transform: scale(1.02);
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(59, 130, 246, 0.3); /* Brillo azul sutil */
+    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+/* 3. Botón con efecto "Líquido/Sweeping Gradient" */
+button {
+    background-size: 200% auto;
+    background-image: linear-gradient(to right,
+        var(--accent-primary) 0%,
+        #60a5fa 50%,
+        var(--accent-primary) 100%
+    );
+    transition: 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background-position: right center; /* Hace que el brillo viaje por el botón */
+    transform: scale(1.02) translateY(-2px);
+}
+
+/* 4. Aparición fluida y elástica del resultado final */
+#area-resultados {
+    transform-origin: top;
+    animation: slideDownElastic 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes slideDownElastic {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.8) translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+    }
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* Área de resultados rediseñada */
+#area-resultados {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--form-border);
+    animation: aparecer 0.6s ease-out;
+}
+
+#area-resultados h2 {
+    font-size: 1.4rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+#detalle-instrumentos ul {
+    list-style: none;
+    padding: 0;
+}
+
+#detalle-instrumentos li {
+    background: var(--input-bg);
+    margin-bottom: 0.6rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    border: 1px solid var(--form-border);
+    display: flex;
+    justify-content: space-between;
+}
+
+.resultado-destacado {
+    margin-top: 1.8rem;
+    padding: 2rem; /* Más aire interno */
+    border-radius: 12px;
+    background-color: rgba(15, 23, 42, 0.8);
+    border: 2px solid transparent;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    
+    /* Flexbox con gap para asegurar el espacio perfecto entre líneas */
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; 
+}
+
+.resultado-destacado p {
+    margin: 0;
+    font-size: 1.2rem; /* Tamaño un poco mayor */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Línea divisoria sutil */
+}
+
+/* Estilo para las etiquetas de la izquierda */
+.resultado-destacado p strong {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+/* Estilo especial para la última línea (Categoría) */
+.resultado-destacado p:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-top: 0.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* Clases dinámicas inyectadas vía JS (Con brillos) */
+.cat-agresivo { border-color: var(--cat-agresivo) !important; color: var(--cat-agresivo); box-shadow: 0 0 20px rgba(16, 185, 129, 0.1); }
+.cat-equilibrado { border-color: var(--cat-equilibrado) !important; color: var(--cat-equilibrado); box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
+.cat-conservador { border-color: var(--cat-conservador) !important; color: var(--cat-conservador); box-shadow: 0 0 20px rgba(245, 158, 11, 0.1); }
+.cat-riesgo { border-color: var(--cat-riesgo) !important; color: var(--cat-riesgo); box-shadow: 0 0 20px rgba(239, 68, 68, 0.1); }

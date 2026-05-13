@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestPro - Calculadora de Portafolio</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <main class="contenedor-formulario">
+        <h1 class="titulo">InvestPro</h1>
+        <p class="subtitulo">Simulador de Portafolio de Inversión</p>
+
+        <form id="formulario-inversion" novalidate>
+            <div class="seccion-cliente">
+                <div class="grupo-input">
+                    <label for="cliente_nombre">Nombre del cliente:</label>
+                    <input type="text" id="cliente_nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="capital_total">Capital total a invertir ($):</label>
+                    <input type="number" id="capital_total" min="1" placeholder="Ej. 1000000" required>
+                </div>
+            </div>
+
+            <div class="cabeceras-grid">
+                <span>Nombre del instrumento</span>
+                <span>% Asignado</span>
+                <span>Rent. Anual (%)</span>
+            </div>
+
+            <div class="fila-instrumento">
+                <input type="text" id="inst1_nombre" value="Acciones nacionales">
+                <input type="number" id="inst1_porcentaje" value="30" class="input-estrecho">
+                <input type="number" id="inst1_rentabilidad" value="12" class="input-estrecho">
+            </div>
+
+            <div class="fila-instrumento">
+                <input type="text" id="inst2_nombre" value="Bonos corporativos">
+                <input type="number" id="inst2_porcentaje" value="25" class="input-estrecho">
+                <input type="number" id="inst2_rentabilidad" value="5" class="input-estrecho">
+            </div>
+
+            <div class="fila-instrumento">
+                <input type="text" id="inst3_nombre" value="Fondo mutuo conservador">
+                <input type="number" id="inst3_porcentaje" value="30" class="input-estrecho">
+                <input type="number" id="inst3_rentabilidad" value="3" class="input-estrecho">
+            </div>
+
+            <div class="fila-instrumento">
+                <input type="text" id="inst4_nombre" value="Depósito a plazo">
+                <input type="number" id="inst4_porcentaje" value="15" class="input-estrecho">
+                <input type="number" id="inst4_rentabilidad" value="2" class="input-estrecho">
+            </div>
+
+            <div id="contenedor-errores" class="oculto"></div>
+
+            <button type="submit" id="btn-calcular">Calcular portafolio</button>
+        </form>
+
+        <div id="area-resultados" class="oculto">
+            <h2>Resultados de la Simulación</h2>
+            <div id="detalle-instrumentos"></div>
+            <div class="resultado-destacado">
+                <p><strong>Rentabilidad Ponderada:</strong> <span id="res_rentabilidad"></span></p>
+                <p><strong>Valor Final del Portafolio:</strong> <span id="res_valor_final"></span></p>
+                <p><strong>Categoría:</strong> <span id="res_categoria"></span></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
